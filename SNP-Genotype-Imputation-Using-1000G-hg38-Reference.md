@@ -1,4 +1,4 @@
-If you have any questions or issues while running the pipeline, feel free to open an [issue](https://github.com/sc-eQTLgen-consortium/WG1-pipeline-QC/issues) or directly email Drew Neavin (d.neavin @ garvan.org.au).
+If you have any questions or issues while running the pipeline, feel free to ocontact Drew Neavin (d.neavin @ garvan.org.au). Similarly, if there are portions of the pipeline that you would like to update, please feel free to fork a branch, make the changes and we can implement them.
 
 # Background and Introduction
 In preparation for sceQTL detection as part of the sceQTL-Gen consortium, we want to ensure that all the genotypes have been imputed using the same reference, imputation method and processing steps. The imputed SNP genotypes will also be needed for demultiplexing and doublet removal. To that end, we have put together instructions for processing and imputing SNP genotype data using [eagle](https://alkesgroup.broadinstitute.org/Eagle/#x1-320005.3.2) for phasing and [minimac4](https://genome.sph.umich.edu/wiki/Minimac4) for imputation with the [1000G hg38 reference](https://www.internationalgenome.org/data-portal/data-collection/30x-grch38).
@@ -16,7 +16,15 @@ This table illustrates the input that the pipeline requires to run and whether i
 | scipy                                      | Software    | ✖️                   | :heavy_check_mark: |
 
 ## Reference
-We will be using the [1000G hg38 reference](https://www.internationalgenome.org/data-portal/data-collection/30x-grch38) to impute the data and have prepared the reference. You can access it by running 
+We will be using the [1000G hg38 reference](https://www.internationalgenome.org/data-portal/data-collection/30x-grch38) to impute the data and have prepared the reference. 
+
+The reference data is already downloaded on the Garvan HPC for general use. You can find it here:
+
+```bash
+/directflow/SCCGGroupShare/projects/data/reference_data/1000G_hg38_imputation_ref/hg38
+```
+
+If for some reason, you are working on another cluster of that data has been move, you can access the data here:
 
 ```bash
 wget https://www.dropbox.com/s/l60a2r3e4vo78mn/eQTLGenImpRef.tar.gz
@@ -78,25 +86,25 @@ Your reference SNP genotype data will need to be supplied in the [plink2](https:
 
 > #### IMPORTANT
 >
-> The `data.psam` file needs to be in a specific format since it will be important for: 
+> The `data.psam` file needs to have some specific columns since it will be important for: 
 >   - Comparing reported sexes with SNP-genotype predicted sexes
 >   - Comparing reported ancestries with 1000 Genomes-projected ancestry predictions
->   - Creating a per-individual meta-data file for use in WG3 (eQTL detection)
+
 
 
 The psam should look like this (and requires these headings):
 
 
-   |#FID  |  IID   |  PAT   |  MAT  |   SEX   |  Provided_Ancestry| genotyping_platform |	WGS_Available |	WES_Available |	Age |	Age_Range |	Study |
-   |------|--------|--------|-------|---------|-------------------|---------|---------|--------|-------|--------|--------|
-   | 113  |   113  |   0  |     0  |     1    |   EUR| IlluminaInfiniumGlobalScreeningArray	| 	N |	N |	78 |	70 |	OneK1K|
-   |349   |  350  |   0   |    0  |     1   |    EUR| IlluminaInfiniumGlobalScreeningArray |	 N |	N |	81	| 80 |	OneK1K |
-   |352  |   353  |   0   |    0   |    2   |    EUR| IlluminaInfiniumGlobalScreeningArray	| 	N |	N |	89 |	80 |	OneK1K |
-   |39   |   39  |    0  |     0   |    2   |    EUR| IlluminaInfiniumGlobalScreeningArray	| 	N |	N |	56 |	50 |	OneK1K |
-   |40  |    40  |    0   |    0   |    2   |    EUR| IlluminaInfiniumGlobalScreeningArray	|  N |	N |	53	| 50 |	OneK1K |
-   |41  |    41  |    0   |    0   |    1  |     EUR| IlluminaInfiniumGlobalScreeningArray |		N |	N |	63 |	60 |	OneK1K |
-   |42   |   42   |   0   |    0    |   2  |     EUR| IlluminaInfiniumGlobalScreeningArray	| 	N |	N |	76 |	70 |	OneK1K |
-   |...   | ...    | ...    | ...   | ...     | ...   | ... | ... | ... | ... | ... | ... |
+   |#FID  |  IID   |  PAT   |  MAT  |   SEX   |  Provided_Ancestry|
+   |------|--------|--------|-------|---------|-------------------|
+   | 113  |   113  |   0  |     0  |     1    |   EUR|
+   |349   |  350  |   0   |    0  |     1   |    EUR|
+   |352  |   353  |   0   |    0   |    2   |    EUR|
+   |39   |   39  |    0  |     0   |    2   |    EUR|
+   |40  |    40  |    0   |    0   |    2   |    EUR|
+   |41  |    41  |    0   |    0   |    1  |     EUR|
+   |42   |   42   |   0   |    0    |   2  |     EUR|
+   |...   | ...    | ...    | ...   | ...     | ...   |
 
 Key for column contents:
    - **#FID**: Family ID
@@ -105,13 +113,12 @@ Key for column contents:
    - **MAT**: Within-family ID of mother ('0' if mother isn't in dataset)
    - **SEX**: Sex code ('1' = male, '2' = female, '0' = unknown)
    - **Provided_Ancestry**: reported ancestry ('AFR' = African, 'AMR' = Ad Mixed American, 'EAS' = East Asian, 'EUR' = European, 'SAS' = South Asian). If you don't know, you can fill this with any character string. 
-   - **genotyping_platform**: array genotyping was done on
-   - **wgs_available**: 'Y' or 'N'; whether whole genome sequencing is available
-   - **wes_available**: 'Y' or 'N'; whether whole exome sequencing is available
-   - **age**: age in years of integer
-   - **age_range**: age in decades - lower bound
-   - **Study**: name of the study this donor was included in
-   - *Any additional metadata can be added as additional columns*
+
+> #### IMPORTANT
+>
+> You can include as many additional metadata columns as you like in the psam file but the first 6 columns must be those listed above.
+
+
 
 # Required Software
 
@@ -123,21 +130,21 @@ You will also need the [Singularity](https://singularity.lbl.gov/archive/docs/v2
 1. Download the singularity image (~6Gb)with the following command:
 
   ```bash
-  wget https://www.dropbox.com/s/bfjod76xojh9ph6/WG1-pipeline-QC_imputation.sif
-  wget https://www.dropbox.com/s/nqm1hv22o1lsob0/WG1-pipeline-QC_imputation.sif.md5
+  wget https://www.dropbox.com/s/xlh76wl5q6u6g29/SNP_imputation_1000g_hg38.sif
+  wget https://www.dropbox.com/s/j2ttx9wshfc5oq2/SNP_imputation_1000g_hg38.sif.md5
   ```
 
   Again, please make sure that the image is uncorrupted by comparing the md5sum
 
   ```bash
-  md5sum WG1-pipeline-QC_imputation.sif > downloaded_WG1-pipeline-QC_imputation.sif.md5
-  diff -s WG1-pipeline-QC_imputation.sif.md5 downloaded_WG1-pipeline-QC_imputation.sif.md5
+  md5sum SNP_imputation_1000g_hg38.sif > downloaded_SNP_imputation_1000g_hg38.sif.md5
+  diff -s SNP_imputation_1000g_hg38.sif.md5 downloaded_SNP_imputation_1000g_hg38.sif.md5
   ```
 
 2. Next, please set up the pipeline with the following command; you will need to provide an absolute directory path to allow singularity to find the correct directories - this must be a directory somewhere above where you current working directory or the current working directory itself:
 
   ```bash
-  singularity run --bind <absolute_directory_path> --app setup WG1-pipeline-QC_imputation.sif .
+  singularity run --bind <absolute_directory_path> --app setup SNP_imputation_1000g_hg38.sif .
   ```
 
 > #### IMPORTANT
@@ -150,7 +157,7 @@ You will also need the [Singularity](https://singularity.lbl.gov/archive/docs/v2
   If you want to test the pipeline on your system you can use the test dataset we have provided in the image.run the following to get the test dataset from the image to your local directory:
 
   ```
-  singularity run --bind <absolute_directory_path> --app test_dataset WG1-pipeline-QC_imputation.sif .
+  singularity run --bind <absolute_directory_path> --app test_dataset SNP_imputation_1000g_hg38.sif .
   tar -xzf ImputationTestDataset_plink.tar.gz
   ```
 
@@ -186,7 +193,7 @@ Here's an outline of the general steps that will be taken by this pipeline:
 1. The first step is to copy the PreImputation.yaml from the pipeline directory to a working directory and edit it based on your system, directories and setup. The contents of this file are use to pass arguments to the pipeline.
 
 1. There are only five parameters that need user-input:
-   - **ref_dir**: the directory to the 1000G hg38 reference that you downloaded in the [Reference](https://github.com/sc-eQTLgen-consortium/WG1-pipeline-QC/wiki/1---SNP-Genotype-Imputation#reference) section
+   - **ref_dir**: the directory to the 1000G hg38 reference as indicated in the [Reference](https://github.com/powellgenomicslab/SNP_imputation_1000g_hg38/wiki/SNP-Genotype-Imputation-Using-1000G-hg38-Reference#reference) section
    - **singularity_image**: path to the singularity image
    - **plink_dir**: directory to your reference SNP genotype plink2 files
    - **bind_paths**: the paths to use to bind for the singularity image. Singularity needs this to mount all the files and directories under that path to be able to find and call required files. You can use more than one path, just separate them by a comma.
@@ -218,7 +225,7 @@ Here's an outline of the general steps that will be taken by this pipeline:
 ## Running the Pipeline - Phase 1
 Now we have all the pieces that we need to run the pipeline. This [Snakemake](https://snakemake.readthedocs.io/en/stable/getting_started/installation.html) pipeline is built to run all the SNP genotype imputation pre-processing steps that are necessary. However, there is one step that needs user input on potential discrepancies between recorded sexes and ancestries compared to the SNP-predicted sexes and ancestries. Therefore, we will have to submit the pipeline twice. So let's start get started with the first part.
 
-This example will use the test dataset that was provided with the Singularity image which you can get using the [instructions above](https://github.com/sc-eQTLgen-consortium/WG1-pipeline-QC/wiki/1---SNP-Genotype-Imputation#optional).
+This example will use the test dataset that was provided with the Singularity image which you can get using the [instructions above](https://github.com/powellgenomicslab/SNP_imputation_1000g_hg38/wiki/SNP-Genotype-Imputation-Using-1000G-hg38-Reference#optional).
 
 1. First, let's do a "dry run" to identify what jobs will be run (remember to activate you snakemake environment before running: `conda activate wg1_snakemake`):
       ```bash
@@ -254,7 +261,7 @@ This example will use the test dataset that was provided with the Singularity im
 >
 > You will likely need to change the cluster command dependent on your job submission platform. This example is the job submission command for an SGE cluster. Some other submission examples for SLURM clusters are available [here](https://github.com/sc-eQTLgen-consortium/WG1-pipeline-QC/wiki/Additional-Resources#submission-examples).
 >
-> One of the rules (`final_pruning`) requires OpenBLAS variables to be set when running from a conda environment. you may want to set these before running or if you receive segmentation faults for that rule. Instructions to do so can be found in the [Common Errors and How to Fix Them Section](https://github.com/sc-eQTLgen-consortium/WG1-pipeline-QC/wiki/1---SNP-Genotype-Imputation#common-errors-and-how-to-fix-them).
+> One of the rules (`final_pruning`) requires OpenBLAS variables to be set when running from a conda environment. you may want to set these before running or if you receive segmentation faults for that rule. Instructions to do so can be found in the [Common Errors and How to Fix Them Section](https://github.com/powellgenomicslab/SNP_imputation_1000g_hg38/wiki/SNP-Genotype-Imputation-Using-1000G-hg38-Reference#common-errors-and-how-to-fix-them).
 
 
   ```bash
@@ -432,7 +439,7 @@ Now that we have provided the manual information that is required, we can run th
 > #### IMPORTANT
 >
 > Some HPCs have java memory options preset which may interfere with some jobs and cause them to fail (specifically the `harmonize_hg38` rule).
-> See the [Common Errors and How to Fix Them](https://github.com/sc-eQTLgen-consortium/WG1-pipeline-QC/wiki/1---SNP-Genotype-Imputation#common-errors-and-how-to-fix-them) section for a way to fix this.
+> See the [Common Errors and How to Fix Them](https://github.com/powellgenomicslab/SNP_imputation_1000g_hg38/wiki/SNP-Genotype-Imputation-Using-1000G-hg38-Reference#common-errors-and-how-to-fix-them) section for a way to fix this.
 
 
 ## Results!
