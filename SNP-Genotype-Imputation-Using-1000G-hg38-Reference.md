@@ -455,7 +455,6 @@ You should have the following results directories:
   ├── crossmapped_sorted
   ├── eagle_prephasing
   ├── filter_preimpute_vcf
-  ├── genotype_donor_annotation
   ├── harmonize_hg38
   ├── het
   ├── het_filter
@@ -467,7 +466,6 @@ You should have the following results directories:
   ├── split_by_chr
   ├── subset_ancestry
   ├── update_sex_ancestry
-  ├── vcf_4_demultiplex
   ├── vcf_all_merged
   ├── vcf_fixref_hg38
   └── vcf_merged_by_ancestries
@@ -476,13 +474,6 @@ You should have the following results directories:
 The most important directories and results are:
   ```bash
   results/
-  ├── genotype_donor_annotation
-  │   ├── combined_individuals.tsv
-  │   ├── EUR_individuals.tsv
-  │   └── genotype_donor_annotation.tsv
-  ├── vcf_4_demultiplex
-  │   ├── imputed_hg38_R2_0.3_MAF0.05_exons_sorted.vcf
-  │   └── imputed_hg38_R2_0.3_MAF0.05_exons_sorted.vcf.idx
   ├── vcf_all_merged
   │   ├── imputed_hg38_R2_0.3_MAF0.05_exons_complete_cases.recode.vcf
   │   ├── imputed_hg38_R2_0.3_MAF0.05_exons.recode.vcf
@@ -494,10 +485,8 @@ The most important directories and results are:
       └── EUR_imputed_hg38.vcf.gz.csi
   ```
 
-- The `genotype_donor_annotation.tsv` has been formatted to be used by WG3 for eQTL detection
-- The files in `vcf_4_demultiplex` will be input for the next step - [Demultiplexing and Doublet Removal](https://github.com/sc-eQTLgen-consortium/WG1-pipeline-QC/wiki/2-Demultiplexing-and-Doublet-Removal)
-- The files in `vcf_merged_by_ancestries` and `vcf_all_merged` will likely be used (after further processing) for eQTL detection by WG3
 
+- The files in `vcf_merged_by_ancestries` and `vcf_all_merged` are the files that will be used (after further processing) for analyses like demultiplexing and QTL detection.
 
 ### :tada: **Congrats!** :tada: You have successfully imputed your SNP genotype data!
    
