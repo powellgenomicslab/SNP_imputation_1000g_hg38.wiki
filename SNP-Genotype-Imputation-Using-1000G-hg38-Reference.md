@@ -130,8 +130,8 @@ You will also need the [Singularity](https://singularity.lbl.gov/archive/docs/v2
 1. Download the singularity image (~6Gb)with the following command:
 
   ```bash
-  wget https://www.dropbox.com/s/xlh76wl5q6u6g29/SNP_imputation_1000g_hg38.sif
-  wget https://www.dropbox.com/s/j2ttx9wshfc5oq2/SNP_imputation_1000g_hg38.sif.md5
+  wget https://www.dropbox.com/s/d3boc4h4n3886zy/SNP_imputation_1000g_hg38.sif
+  wget https://www.dropbox.com/s/hgio8gyqrz20ba9/SNP_imputation_1000g_hg38.sif.md5
   ```
 
   Again, please make sure that the image is uncorrupted by comparing the md5sum
