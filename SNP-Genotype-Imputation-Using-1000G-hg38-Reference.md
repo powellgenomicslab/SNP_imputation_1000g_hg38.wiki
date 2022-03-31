@@ -1,7 +1,7 @@
 If you have any questions or issues while running the pipeline, feel free to ocontact Drew Neavin (d.neavin @ garvan.org.au). Similarly, if there are portions of the pipeline that you would like to update, please feel free to fork a branch, make the changes and we can implement them.
 
 # Background and Introduction
-In preparation for sceQTL detection as part of the sceQTL-Gen consortium, we want to ensure that all the genotypes have been imputed using the same reference, imputation method and processing steps. The imputed SNP genotypes will also be needed for demultiplexing and doublet removal. To that end, we have put together instructions for processing and imputing SNP genotype data using [eagle](https://alkesgroup.broadinstitute.org/Eagle/#x1-320005.3.2) for phasing and [minimac4](https://genome.sph.umich.edu/wiki/Minimac4) for imputation with the [1000G hg38 reference](https://www.internationalgenome.org/data-portal/data-collection/30x-grch38).
+We have put together instructions for processing and imputing SNP genotype data using [eagle](https://alkesgroup.broadinstitute.org/Eagle/#x1-320005.3.2) for phasing and [minimac4](https://genome.sph.umich.edu/wiki/Minimac4) for imputation with the [1000G hg38 reference](https://www.internationalgenome.org/data-portal/data-collection/30x-grch38).
 
 
 # Required Input
