@@ -127,11 +127,11 @@ Key for column contents:
 You will also need the [Singularity](https://singularity.lbl.gov/archive/docs/v2-2/index.html) image (has all softwares needed for the pipeline installed for consistency across different systems). Most HPCs have [Singularity](https://singularity.lbl.gov/archive/docs/v2-2/index.html) installed so you should be able to run [Singularity](https://singularity.lbl.gov/archive/docs/v2-2/index.html) images without any issue. If you are unsure, try running `singularity --help`. If [Singularity](https://singularity.lbl.gov/archive/docs/v2-2/index.html) is not installed on your HPC, reach out to your system administrators and see if they can install it. Otherwise, feel reach out to us and we can find another solution. 
 
 
-1. Download the singularity image (~6Gb)with the following command:
+1. Download the singularity image (~6Gb) with the following command:
 
   ```bash
   wget https://www.dropbox.com/s/d3boc4h4n3886zy/SNP_imputation_1000g_hg38.sif
-  wget https://www.dropbox.com/s/mwjpndpclp6njcg/SNP_imputation_1000g_hg38.sif
+  wget https://www.dropbox.com/s/mwjpndpclp6njcg/SNP_imputation_1000g_hg38.sif.md5
   ```
 
   Again, please make sure that the image is uncorrupted by comparing the md5sum
